@@ -1,22 +1,30 @@
-# 🔗 Encurtador de URL High-Performance (.NET 9)
+# 🚀 Encurtador Fullstack (.NET 9 + Angular 17)
 
-Um serviço robusto de encurtamento de URLs construído com foco em performance, escalabilidade e boas práticas de Engenharia de Software.
+Solução robusta para encurtamento de URLs utilizando arquitetura de microsserviços containerizados. O projeto demonstra práticas modernas de engenharia de software, incluindo cache distribuído, filas de processamento e design system responsivo.
 
+![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Concluído-success)
 ![Tests](https://img.shields.io/badge/Tests-100%25_Passed-brightgreen)
 ![Tech](https://img.shields.io/badge/.NET-9.0-purple)
 
-## 🚀 Tecnologias e Arquitetura
+## 🏗️ Arquitetura e Tecnologias
 
-O projeto utiliza uma arquitetura híbrida para garantir baixa latência em leituras e consistência em escritas.
+O sistema opera com containers orquestrados via **Docker Compose**, utilizando uma rede interna isolada para segurança.
 
-* **Core:** .NET 9 (Minimal APIs)
-* **Cache:** Redis (Estratégia Write-Through para leituras em <5ms)
-* **Banco de Dados:** PostgreSQL (Persistência relacional e Logs)
-* **ORM:** Entity Framework Core (Code-First)
-* **Containerização:** Docker & Docker Compose
-* **Testes:** xUnit + Moq
-* **Design Patterns:** Repository Pattern, Dependency Injection, SOLID.
+### Backend (.NET 9)
+
+* **Arquitetura:** Clean Architecture com Minimal APIs.
+* **Banco de Dados:** PostgreSQL (Persistência) + Entity Framework Core.
+* **Performance:** Redis (Cache Strategy: Write-Through) para leituras de baixa latência.
+* **Segurança:** Rate Limiting nativo e validações com FluentValidation.
+* **Qualidade:** Testes Unitários com xUnit e Moq.
+
+### Frontend (Angular 17+)
+
+* **Core:** Standalone Components, Signals e nova sintaxe de controle de fluxo (`@if`, `@for`).
+* **Estilização:** SCSS modular com Design System "Glassmorphism" responsivo.
+* **Integração:** HTTP Interceptors para tratamento global de erros.
+* **UX:** Feedback visual (Toasts, Spinners) e persistência local (LocalStorage).
 
 ## ✨ Funcionalidades
 
@@ -24,6 +32,7 @@ O projeto utiliza uma arquitetura híbrida para garantir baixa latência em leit
 2. **Redirecionamento Rápido:** Cache no Redis evita consultas ao banco de dados em URLs populares.
 3. **Analytics em Tempo Real:** Sistema de contagem de cliques (Hit Counter) persistido no PostgreSQL.
 4. **Documentação Automática:** Swagger/OpenAPI integrado.
+5. **Tela responsiva**: Frontend responsivo.
 
 ## 🛠️ Como Rodar (Localmente)
 
@@ -71,6 +80,16 @@ dotnet test
 * `GET /{code}` - Redireciona para a URL original (registra acesso).
 
 * `GET /stats/{code}` - Retorna JSON com o total de cliques.
+
+## 📂 Estrutura do Projeto
+
+```Plaintext
+/
+├── EncurtadorUrl/      # Backend API (.NET 9)
+├── frontend/           # Frontend SPA (Angular 17)
+├── docker-compose.yml  # Orquestração e Redes
+└── README.md           # Documentação
+```
 
 ---
 
