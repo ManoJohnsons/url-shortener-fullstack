@@ -1,0 +1,53 @@
+# Pastas de build
+bin/
+obj/
+out/
+**/dist/
+/tmp
+/out-tsc
+/bazel-out
+
+# Configurações de IDE
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+.idea/
+*.user
+*.suo
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Arquivos de ambiente e logs
+*.log
+.env
+!.env.example
+**/appsettings.Development.json
+!**/appsettings.Development.json.example
+
+# Node
+**/node_modules/
+package-lock.json
+
+# Angular
+**/.angular/
+
+# Misc
+**/.sass-cache/
+**/connect.lock
+**/coverage/
+**/typings/
+**/__screenshots__/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# User secrets (local dev)
+secrets.json

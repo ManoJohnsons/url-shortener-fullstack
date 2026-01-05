@@ -1,0 +1,12 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=encurtador_db;Username=SEU_USUARIO;Password=SUA_SENHA",
+    "RedisConnection": "localhost:6379"
+  }
+}

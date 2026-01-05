@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # --- A APLICAÇÃO .NET ---
+  app:
+    build: ./EncurtadorUrl # Diz para procurar o DOckerfile na pasta do projeto
+    container_name: encurtador-app
+    ports:
+      - "7000:8080" # Mapeia a porta 8080 do container para a 7000 do meu PC
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      - ConnectionStrings__RedisConnection=redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - encurtador-network
+
+  # --- O FRONTEND ANGULAR ---
+  frontend:
+    build: ./frontend
+    container_name: encurtador-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - app
+    networks:
+      - encurtador-network
+
+  # --- POSTGRESQL ---
+  postgres:
+    image: postgres:18.1-alpine # Uma versão leve do PostgreSQL
+    container_name: encurtador-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER} # Usuário do banco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # Senha
+      POSTGRES_DB: ${POSTGRES_DB} # Nome do banco que será criado automaticamente
+    ports:
+      - "${POSTGRES_PORT}:5432" # Mapeia a porta 5432 do container para a 5432 do meu PC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Garante que os dados não sumam se desligar o container
+    networks:
+      - encurtador-network
+
+  # --- PGADMIN ---
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: encurtador-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres # Garante que o PgAdmin só suba depois do banco
+    networks:
+      - encurtador-network
+
+  # --- REDIS ---
+  redis:
+    image: redis:8.4.0-alpine # Uma versão leve do Redis
+    container_name: encurtador-redis
+    ports:
+      - "${REDIS_PORT}:6379" # Porta padrão do Redis
+      # O Redis por padrão não tem senha e roda em memória, perfeito para dev local.
+    networks:
+      - encurtador-network
+
+volumes:
+  postgres_data: # Declaração do volume para persistência do Postgres
+
+networks:
+  encurtador-network:
+    driver: bridge

@@ -1,0 +1,65 @@
+<div class="main-container">
+  <div class="glass-card">
+    <h1>Encurtador <span class="ng-text">Pro</span></h1>
+
+    <div class="input-group">
+      <input
+        type="text"
+        [(ngModel)]="longUrl"
+        placeholder="Cole seu link longo aqui..."
+        [disabled]="isLoading"
+        (keyup.enter)="onEncurtar()"
+      />
+      <button (click)="onEncurtar()" [disabled]="isLoading || !longUrl">
+        @if (isLoading) {
+        <div class="spinner"></div>
+        } @else {
+        <span>Encurtar</span>
+        }
+      </button>
+    </div>
+
+    @if (shortUrl) {
+    <div class="result-box fade-in">
+      <p class="label">Sua URL nova:</p>
+      <a [href]="shortUrl" target="_blank" class="short-link">{{ shortUrl }}</a>
+      <div class="actions">
+        <button class="btn-secondary" (click)="copiarLink(shortUrl)">Copiar</button>
+        <button class="btn-secondary" (click)="verStats(shortUrl)">Stats</button>
+      </div>
+    </div>
+    } @if (stats) {
+    <div class="stats-box fade-in">
+      <p>
+        📊 Cliques no link <strong>{{ stats.shortCode }}</strong
+        >: <span class="highlight">{{ stats.totalClicks }}</span>
+      </p>
+    </div>
+    } @if (history.length > 0) {
+    <div class="history-section">
+      <h3>Histórico Recente</h3>
+      <div class="history-list">
+        @for (item of history; track item.shortCode) {
+        <div class="history-item">
+          <div class="history-info">
+            <span class="history-original" [title]="item.originalUrl">{{ item.originalUrl }}</span>
+            <a [href]="item.shortUrl" target="_blank" class="history-short">{{ item.shortUrl }}</a>
+          </div>
+
+          <div class="history-actions">
+            <button class="btn-mini" (click)="copiarLink(item.shortUrl)">Copiar</button>
+            <button class="btn-mini" (click)="verStats(item.shortUrl)">Stats</button>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+@if (toastService.isVisible()) {
+<div class="toast" [class]="toastService.type()">
+  {{ toastService.msg() }}
+</div>
+}
